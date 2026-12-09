@@ -1,0 +1,5 @@
+behave>=1.2.6
+behave-html-formatter>=0.9.10
+flask>=3.0
+requests>=2.31
+selenium>=4.20

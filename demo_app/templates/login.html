@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h1 data-test="page-title">Login</h1>
+<form method="post" id="login-form" novalidate>
+  <label>Username <input name="username" id="username" data-test="username"></label>
+  <label>Password <input name="password" id="password" type="password" data-test="password"></label>
+  <button type="submit" data-test="login-button">Login</button>
+</form>
+{% if error %}<p class="error" data-test="login-error">{{ error }}</p>{% endif %}
+{% endblock %}

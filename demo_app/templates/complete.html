@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Order complete{% endblock %}
+{% block content %}
+<h1 data-test="page-title">Order complete</h1>
+<p data-test="order-message">Thank you for your order!</p>
+<p>Order number: <span data-test="order-id">{{ order.id }}</span></p>
+<p>Charged: <span data-test="order-charged">{{ '%.2f'|format(order.total) }}</span></p>
+{% endblock %}

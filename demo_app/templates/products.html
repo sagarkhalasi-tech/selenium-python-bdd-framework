@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1 data-test="page-title">Products</h1>
+<form method="get" id="search-form">
+  <input name="q" value="{{ q }}" data-test="search-input" placeholder="Search products">
+  <select name="category" data-test="category-select">
+    <option value="">All categories</option>
+    {% for c in ['bags', 'electronics', 'home', 'stationery'] %}
+      <option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" data-test="search-button">Search</button>
+</form>
+<p data-test="result-count">{{ products|length }} products found</p>
+<p data-test="cart-count">Cart items: <span id="cart-count">{{ cart_count }}</span></p>
+<ul id="product-list">
+  {% for p in products %}
+  <li class="product" data-test="product-{{ p.id }}">
+    <span class="name" data-test="product-name">{{ p.name }}</span>
+    <span class="price" data-test="product-price">{{ '%.2f'|format(p.price) }}</span>
+    <form method="post" action="{{ url_for('cart_add', product_id=p.id) }}">
+      <button type="submit" data-test="add-{{ p.id }}">Add to cart</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% if not products %}<p data-test="no-results">No products match your search</p>{% endif %}
+{% endblock %}

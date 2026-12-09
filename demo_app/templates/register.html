@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1 data-test="page-title">Register</h1>
+<form method="post" id="register-form" novalidate>
+  {% for field, label, kind in [('username', 'Username', 'text'), ('email', 'Email', 'text'), ('password', 'Password', 'password'), ('confirm', 'Confirm password', 'password'), ('age', 'Age', 'text')] %}
+  <label>{{ label }} <input name="{{ field }}" type="{{ kind }}" value="{{ values[field] if kind != 'password' else '' }}" data-test="{{ field }}"></label>
+  {% if errors.get(field) %}<span class="error" data-test="error-{{ field }}">{{ errors[field] }}</span>{% endif %}
+  {% endfor %}
+  <label><input type="checkbox" name="terms" data-test="terms"> I accept the terms</label>
+  {% if errors.get('terms') %}<span class="error" data-test="error-terms">{{ errors['terms'] }}</span>{% endif %}
+  <button type="submit" data-test="register-button">Register</button>
+</form>
+{% endblock %}

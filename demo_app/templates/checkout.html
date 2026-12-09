@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1 data-test="page-title">Checkout</h1>
+<p>Order total: <span data-test="order-total">{{ '%.2f'|format(total) }}</span></p>
+<form method="post" id="checkout-form" novalidate>
+  {% for field, label in [('first', 'First name'), ('last', 'Last name'), ('email', 'Email'), ('zip', 'Zip code')] %}
+  <label>{{ label }} <input name="{{ field }}" value="{{ values[field] }}" data-test="{{ field }}"></label>
+  {% if errors.get(field) %}<span class="error" data-test="error-{{ field }}">{{ errors[field] }}</span>{% endif %}
+  {% endfor %}
+  <button type="submit" data-test="place-order">Place order</button>
+</form>
+{% endblock %}
