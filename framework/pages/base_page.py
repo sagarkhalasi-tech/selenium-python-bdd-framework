@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
@@ -46,6 +47,12 @@ class BasePage:
         element.send_keys(text)
 
     def text_of(self, locator: Locator) -> str:
+        """Read text; retry if the page re-rendered between find and read (stale element)."""
+        for attempt in range(3):
+            try:
+                return self.find(locator).text.strip()
+            except StaleElementReferenceException:
+                self.log.debug("Stale element for %s, retry %d", locator[1], attempt + 1)
         return self.find(locator).text.strip()
 
     def is_visible(self, locator: Locator) -> bool:

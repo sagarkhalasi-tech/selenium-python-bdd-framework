@@ -1,6 +1,6 @@
 # Settings per environment. Pick one with TEST_ENV=dev|ci (default: dev).
 # Any value can be overridden with an environment variable (TEST_BASE_URL, TEST_BROWSER,
-# TEST_HEADLESS, TEST_TIMEOUT) or with behave -D (for example: -D browser=firefox).
+# TEST_HEADLESS, TEST_TIMEOUT, TEST_GRID_URL, TEST_SERVER_HOST, TEST_PUBLIC_HOST) or with behave -D (for example: -D browser=firefox).
 
 [dev]
 base_url = ""          # empty = start the local demo website automatically
@@ -9,6 +9,9 @@ headless = false
 timeout = 10
 screenshot_on_failure = true
 log_level = "DEBUG"
+grid_url = ""          # set to http://localhost:4444 to use Selenium Grid
+server_host = "127.0.0.1"   # where the demo website listens
+public_host = "127.0.0.1"   # host name the browser uses to reach it
 
 [ci]
 base_url = ""
@@ -17,3 +20,6 @@ headless = true
 timeout = 15
 screenshot_on_failure = true
 log_level = "INFO"
+grid_url = ""
+server_host = "127.0.0.1"
+public_host = "127.0.0.1"

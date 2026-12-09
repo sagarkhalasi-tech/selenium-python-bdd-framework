@@ -28,7 +28,9 @@ def before_all(context: Context) -> None:
     context.server = None
     context.base_url = context.settings.base_url
     if not context.base_url:
-        context.server = LiveServer()
+        context.server = LiveServer(
+            host=context.settings.server_host, public_host=context.settings.public_host
+        )
         context.base_url = context.server.start()
     log.info("Environment=%s base_url=%s", context.settings.env, context.base_url)
 
@@ -44,7 +46,13 @@ def before_scenario(context: Context, scenario: Scenario) -> None:
 
 def after_step(context: Context, step: Step) -> None:
     driver: WebDriver | None = context.driver
-    if step.status == "failed" and driver is not None and context.settings.screenshot_on_failure:
+    if step.status in ("failed", "error"):
+        log.error("Step problem: %s | %s", step.name, step.error_message)
+    if (
+        step.status in ("failed", "error")
+        and driver is not None
+        and context.settings.screenshot_on_failure
+    ):
         SCREENSHOT_DIR.mkdir(exist_ok=True)
         name = re.sub(r"[^A-Za-z0-9_-]+", "_", f"{context.scenario.name}__{step.name}")[:120]
         path = Path(SCREENSHOT_DIR) / f"{name}.png"

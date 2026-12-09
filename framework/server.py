@@ -15,14 +15,16 @@ log = get_logger(__name__)
 class LiveServer:
     """Runs the Flask demo app on a free port so tests never clash with other apps."""
 
-    def __init__(self, host: str = "127.0.0.1", port: int = 0) -> None:
+    def __init__(
+        self, host: str = "127.0.0.1", port: int = 0, public_host: str = "127.0.0.1"
+    ) -> None:
         self._server: BaseWSGIServer = make_server(host, port, create_app(), threaded=True)
         self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
-        self.host = host
+        self.public_host = public_host
 
     @property
     def url(self) -> str:
-        return f"http://{self.host}:{self._server.port}"
+        return f"http://{self.public_host}:{self._server.port}"
 
     def start(self) -> str:
         self._thread.start()
