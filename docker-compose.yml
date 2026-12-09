@@ -15,8 +15,7 @@ services:
     image: selenium/node-chrome:4.27.0
     shm_size: "2gb"
     depends_on:
-      selenium-hub:
-        condition: service_healthy
+      - selenium-hub   # the hub only reports healthy after a node joins, so just wait for start
     environment:
       SE_EVENT_BUS_HOST: selenium-hub
       SE_EVENT_BUS_PUBLISH_PORT: "4442"
@@ -25,7 +24,10 @@ services:
   tests:
     build: .
     depends_on:
-      - chrome-node
+      selenium-hub:
+        condition: service_healthy   # healthy = hub is up and a Chrome node has joined
+      chrome-node:
+        condition: service_started
     environment:
       TEST_ENV: ci
       TEST_BROWSER: chrome

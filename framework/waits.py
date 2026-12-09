@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as ec
@@ -36,3 +37,15 @@ def wait_url_contains(driver: WebDriver, fragment: str, timeout: int) -> bool:
 
 def wait_text_in(driver: WebDriver, locator: Locator, text: str, timeout: int) -> bool:
     return bool(_wait(driver, timeout).until(ec.text_to_be_present_in_element(locator, text)))
+
+
+def wait_text_equals(driver: WebDriver, locator: Locator, text: str, timeout: int) -> bool:
+    """Wait until the element text is exactly `text`. Ignores stale elements while the page reloads."""
+
+    def _matches(drv: WebDriver) -> bool:
+        try:
+            return drv.find_element(*locator).text.strip() == text
+        except (StaleElementReferenceException, NoSuchElementException):
+            return False
+
+    return bool(_wait(driver, timeout).until(_matches))

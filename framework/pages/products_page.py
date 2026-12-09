@@ -53,10 +53,10 @@ class ProductsPage(BasePage):
     def add_to_cart(self, product_name: str) -> None:
         before = self.cart_count()
         self.click(_add_button(product_name))
-        waits.wait_text_in(self.driver, self.CART_COUNT, str(before + 1), self.timeout)
+        waits.wait_text_equals(self.driver, self.CART_COUNT, str(before + 1), self.timeout)
 
     def cart_count(self) -> int:
-        return int(self.find(self.CART_COUNT).text)
+        return int(self.text_of(self.CART_COUNT))
 
     def result_count_text(self) -> str:
         return self.text_of(self.RESULT_COUNT)
