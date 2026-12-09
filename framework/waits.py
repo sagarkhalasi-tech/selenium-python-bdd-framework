@@ -40,7 +40,7 @@ def wait_text_in(driver: WebDriver, locator: Locator, text: str, timeout: int) -
 
 
 def wait_text_equals(driver: WebDriver, locator: Locator, text: str, timeout: int) -> bool:
-    """Wait until the element text is exactly `text`. Ignores stale elements while the page reloads."""
+    """Wait until the element text is exactly `text`. Stale elements are ignored."""
 
     def _matches(drv: WebDriver) -> bool:
         try:
