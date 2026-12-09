@@ -1,0 +1,19 @@
+# Settings per environment. Pick one with TEST_ENV=dev|ci (default: dev).
+# Any value can be overridden with an environment variable (TEST_BASE_URL, TEST_BROWSER,
+# TEST_HEADLESS, TEST_TIMEOUT) or with behave -D (for example: -D browser=firefox).
+
+[dev]
+base_url = ""          # empty = start the local demo website automatically
+browser = "chrome"
+headless = false
+timeout = 10
+screenshot_on_failure = true
+log_level = "DEBUG"
+
+[ci]
+base_url = ""
+browser = "chrome"
+headless = true
+timeout = 15
+screenshot_on_failure = true
+log_level = "INFO"
