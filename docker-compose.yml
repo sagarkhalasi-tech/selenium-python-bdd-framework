@@ -1,0 +1,38 @@
+# Run the whole suite on a Selenium Grid (hub + Chrome node):
+#   docker compose up --build --abort-on-container-exit --exit-code-from tests
+services:
+  selenium-hub:
+    image: selenium/hub:4.27.0
+    ports:
+      - "4444:4444"
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  chrome-node:
+    image: selenium/node-chrome:4.27.0
+    shm_size: "2gb"
+    depends_on:
+      selenium-hub:
+        condition: service_healthy
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_EVENT_BUS_PUBLISH_PORT: "4442"
+      SE_EVENT_BUS_SUBSCRIBE_PORT: "4443"
+
+  tests:
+    build: .
+    depends_on:
+      - chrome-node
+    environment:
+      TEST_ENV: ci
+      TEST_BROWSER: chrome
+      TEST_GRID_URL: http://selenium-hub:4444
+      TEST_SERVER_HOST: 0.0.0.0      # the demo website listens on all interfaces
+      TEST_PUBLIC_HOST: tests        # the browser node reaches it by this service name
+    volumes:
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+      - ./logs:/app/logs

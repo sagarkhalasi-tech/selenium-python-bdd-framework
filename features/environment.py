@@ -28,7 +28,9 @@ def before_all(context: Context) -> None:
     context.server = None
     context.base_url = context.settings.base_url
     if not context.base_url:
-        context.server = LiveServer()
+        context.server = LiveServer(
+            host=context.settings.server_host, public_host=context.settings.public_host
+        )
         context.base_url = context.server.start()
     log.info("Environment=%s base_url=%s", context.settings.env, context.base_url)
 

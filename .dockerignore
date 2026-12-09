@@ -1,0 +1,8 @@
+.venv
+.git
+__pycache__
+reports
+screenshots
+logs
+.mypy_cache
+.ruff_cache
