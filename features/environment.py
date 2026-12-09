@@ -9,14 +9,17 @@ from behave.model import Scenario, Step
 from behave.runner import Context
 from selenium.webdriver.remote.webdriver import WebDriver
 
+from framework.api.client import ApiClient
 from framework.config import ROOT, load_settings
 from framework.driver_factory import create_driver
 from framework.logger import get_logger, setup_logging
 from framework.pages import Pages
+from framework.parse_types import register_types
 from framework.server import LiveServer
 
 SCREENSHOT_DIR = ROOT / "screenshots"
 log = get_logger("environment")
+register_types()  # must happen before step files are loaded
 
 
 def before_all(context: Context) -> None:
@@ -33,6 +36,7 @@ def before_all(context: Context) -> None:
 def before_scenario(context: Context, scenario: Scenario) -> None:
     log.info("START %s", scenario.name)
     context.driver = None
+    context.api = ApiClient(context.base_url, context.settings.timeout)
     if "api" not in scenario.effective_tags:  # API scenarios do not need a browser
         context.driver = create_driver(context.settings)
         context.pages = Pages(context.driver, context.base_url, context.settings.timeout)

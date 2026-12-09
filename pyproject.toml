@@ -19,5 +19,5 @@ ignore_missing_imports = true
 exclude = ["^\\.venv/"]
 
 [[tool.mypy.overrides]]
-module = ["features.steps.*", "steps.*", "login_steps"]
+module = ["features.steps.*", "steps.*", "login_steps", "framework.parse_types"]
 disable_error_code = ["untyped-decorator"]

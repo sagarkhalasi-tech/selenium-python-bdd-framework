@@ -9,6 +9,7 @@ from framework.pages.cart_page import CartPage
 from framework.pages.checkout_page import CheckoutPage
 from framework.pages.login_page import LoginPage
 from framework.pages.products_page import ProductsPage
+from framework.pages.register_page import RegisterPage
 
 
 class Pages:
@@ -21,3 +22,4 @@ class Pages:
         self.products = ProductsPage(*self._args)
         self.cart = CartPage(*self._args)
         self.checkout = CheckoutPage(*self._args)
+        self.register = RegisterPage(*self._args)
