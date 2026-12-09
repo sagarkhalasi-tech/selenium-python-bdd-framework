@@ -17,3 +17,7 @@ python_version = "3.11"
 strict = true
 ignore_missing_imports = true
 exclude = ["^\\.venv/"]
+
+[[tool.mypy.overrides]]
+module = ["features.steps.*", "steps.*", "login_steps"]
+disable_error_code = ["untyped-decorator"]
